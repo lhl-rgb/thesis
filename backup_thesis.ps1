@@ -49,4 +49,16 @@ if ([string]::IsNullOrWhiteSpace(($staged -join ""))) {
     Write-Host "[OK] Git commit created: $Message"
 }
 
+# 3. Push to remote origin if configured
+$originUrl = git remote get-url origin 2>$null
+if (-not [string]::IsNullOrWhiteSpace($originUrl)) {
+    $env:GIT_TERMINAL_PROMPT = "0"
+    git push -u origin main
+    if ($LASTEXITCODE -eq 0) {
+        Write-Host "[OK] Pushed to remote: $originUrl"
+    } else {
+        Write-Warning "[WARN] Local Git commit succeeded, but push to $originUrl failed (check network/auth and run 'git push' later)."
+    }
+}
+
 git status -s
