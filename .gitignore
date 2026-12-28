@@ -1,0 +1,17 @@
+# Word / Office temporary & lock files
+~$*
+~WRL*.tmp
+*.tmp
+*.bak
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Local dated docx archive (avoid duplicating large binaries in git history)
+backups/
+
+# OS metadata
+Thumbs.db
+Desktop.ini
+.DS_Store
